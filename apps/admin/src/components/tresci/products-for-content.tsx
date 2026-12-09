@@ -1,13 +1,12 @@
 "use client";
 // B-300 (docs/15 par. 9): lista produktow jako punkt wejscia do edycji opisu.
 import type { adminProductRowSchema } from "@taktyl/contracts";
-import type { ColumnDef } from "@tanstack/react-table";
 import Link from "next/link";
 import { useMemo } from "react";
 import type { z } from "zod";
 import { CATEGORY_LABEL, formatCount, PRODUCT_COUNT } from "../../lib/format";
 import { useProducts } from "../../lib/queries";
-import { DataTable } from "../ui/data-table";
+import { DataTable, type AdmColumnDef } from "../ui/data-table";
 import { PageHeader } from "../ui/page-header";
 import { QueryBoundary } from "../ui/query-state";
 
@@ -15,7 +14,7 @@ type Row = z.infer<typeof adminProductRowSchema>;
 
 export function ProductsForDescriptions() {
   const query = useProducts({ page: 1, per_page: 100, sort: "name" });
-  const columns = useMemo<ColumnDef<Row, unknown>[]>(
+  const columns = useMemo<AdmColumnDef<Row>[]>(
     () =>
       [
         {
@@ -39,7 +38,7 @@ export function ProductsForDescriptions() {
           cell: ({ row }: { row: { original: Row } }) =>
             row.original.status === "active" ? "Aktywny" : "Ukryty",
         },
-      ] as unknown as ColumnDef<Row, unknown>[],
+      ] as unknown as AdmColumnDef<Row>[],
     [],
   );
   return (

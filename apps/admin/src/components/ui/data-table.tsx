@@ -3,27 +3,36 @@
 // (aria-sort), tabela ma naglowki th scope, przewija sie poziomo na waskim ekranie (okno z fokusem klawiatury).
 import {
   flexRender,
-  getCoreRowModel,
-  useReactTable,
+  metaHelper,
+  tableFeatures,
+  useTable,
   type ColumnDef,
-  type SortingState,
+  type RowData,
 } from "@tanstack/react-table";
 import { useMemo } from "react";
 
-declare module "@tanstack/react-table" {
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  interface ColumnMeta<TData, TValue> {
-    /** Klucz sortowania w API (np. "name"); brak = kolumna niesortowalna. */
-    sortKey?: string;
-    numeric?: boolean;
-    /** Przyklejona kolumna nazwy (telefon). */
-    sticky?: boolean;
-  }
+/** Metadane kolumny tabeli backpanelu (TanStack Table v9: slot `columnMeta`, zamiast globalnego ColumnMeta). */
+export interface AdmColumnMeta {
+  /** Klucz sortowania w API (np. "name"); brak = kolumna niesortowalna. */
+  sortKey?: string;
+  numeric?: boolean;
+  /** Przyklejona kolumna nazwy (telefon). */
+  sticky?: boolean;
 }
 
-export interface DataTableProps<T> {
+// Sortowanie i stronicowanie robi API, wiec tabela potrzebuje tylko wierszy rdzenia i typowanych metadanych kolumn.
+const features = tableFeatures({ columnMeta: metaHelper<AdmColumnMeta>() });
+
+export type AdmColumnDef<T extends RowData> = ColumnDef<typeof features, T, unknown>;
+
+interface SortEntry {
+  id: string;
+  desc: boolean;
+}
+
+export interface DataTableProps<T extends RowData> {
   caption: string;
-  columns: ColumnDef<T, unknown>[];
+  columns: AdmColumnDef<T>[];
   data: T[];
   /** Sortowanie w formacie API: "name" albo "-name". */
   sort?: string;
@@ -33,12 +42,12 @@ export interface DataTableProps<T> {
   getRowId?: (row: T) => string;
 }
 
-function toSorting(sort: string | undefined): SortingState {
+function toSorting(sort: string | undefined): SortEntry[] {
   if (!sort) return [];
   return [{ id: sort.replace(/^-/, ""), desc: sort.startsWith("-") }];
 }
 
-export function DataTable<T>({
+export function DataTable<T extends RowData>({
   caption,
   columns,
   data,
@@ -48,12 +57,11 @@ export function DataTable<T>({
   getRowId,
 }: DataTableProps<T>) {
   const sorting = useMemo(() => toSorting(sort), [sort]);
-  const table = useReactTable({
+  // B-100: sortowanie po stronie serwera; stan sortowania czytamy z `sort`, tabela go nie trzyma.
+  const table = useTable({
+    features,
     data,
     columns,
-    getCoreRowModel: getCoreRowModel(),
-    manualSorting: true,
-    state: { sorting },
     getRowId: getRowId ? (row) => getRowId(row) : undefined,
   });
 
@@ -104,7 +112,7 @@ export function DataTable<T>({
         <tbody>
           {table.getRowModel().rows.map((row) => (
             <tr key={row.id} className={linkRows ? "adm-wiersz-link" : undefined}>
-              {row.getVisibleCells().map((cell) => {
+              {row.getAllCells().map((cell) => {
                 const meta = cell.column.columnDef.meta;
                 const cls = [
                   meta?.numeric ? "adm-liczba" : "",

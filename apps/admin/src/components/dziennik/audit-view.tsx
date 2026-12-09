@@ -4,7 +4,6 @@
 // pol). Dane osobowe sa juz zamaskowane w odpowiedzi API dla viewera (B-008); panel niczego nie odslania.
 import type { auditEntrySchema } from "@taktyl/contracts";
 import { Button, Dialog, Field } from "@taktyl/ui";
-import type { ColumnDef } from "@tanstack/react-table";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { z } from "zod";
 import { ACTION_LABEL, diffAudit, ENTITY_LABEL, ENTRY_COUNT } from "../../lib/audit-labels";
@@ -12,7 +11,7 @@ import { formatCount, formatDateTime } from "../../lib/format";
 import { useAudit, type AuditListParams } from "../../lib/queries";
 import { useUrlState } from "../../lib/use-url-state";
 import { warsawIso } from "../../lib/warsaw";
-import { DataTable } from "../ui/data-table";
+import { DataTable, type AdmColumnDef } from "../ui/data-table";
 import { PageHeader } from "../ui/page-header";
 import { Pagination } from "../ui/pagination";
 import { QueryBoundary } from "../ui/query-state";
@@ -117,7 +116,7 @@ export function AuditView() {
   const [open, setOpen] = useState<Entry | null>(null);
   const triggers = useRef(new Map<string, HTMLButtonElement>());
 
-  const columns = useMemo<ColumnDef<Entry, unknown>[]>(
+  const columns = useMemo<AdmColumnDef<Entry>[]>(
     () =>
       [
         {
@@ -165,7 +164,7 @@ export function AuditView() {
             </Button>
           ),
         },
-      ] as unknown as ColumnDef<Entry, unknown>[],
+      ] as unknown as AdmColumnDef<Entry>[],
     [],
   );
 

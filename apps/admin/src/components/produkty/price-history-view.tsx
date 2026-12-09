@@ -4,13 +4,12 @@
 import type { AdminProductDetail } from "@taktyl/contracts";
 import { promotionPercent } from "@taktyl/domain";
 import { Alert, Field } from "@taktyl/ui";
-import type { ColumnDef } from "@tanstack/react-table";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useMemo } from "react";
 import { formatDateTime, formatPLN } from "../../lib/format";
 import { usePriceHistory, useProduct } from "../../lib/queries";
-import { DataTable } from "../ui/data-table";
+import { DataTable, type AdmColumnDef } from "../ui/data-table";
 import { PageHeader } from "../ui/page-header";
 import { QueryBoundary } from "../ui/query-state";
 import { Skeleton } from "../ui/skeleton";
@@ -32,7 +31,7 @@ function Prices({ product }: { product: AdminProductDetail }) {
   const variant = product.variants.find((v) => v.sku === sku);
   const history = usePriceHistory(sku);
 
-  const columns = useMemo<ColumnDef<Entry, unknown>[]>(
+  const columns = useMemo<AdmColumnDef<Entry>[]>(
     () =>
       [
         {
@@ -58,7 +57,7 @@ function Prices({ product }: { product: AdminProductDetail }) {
           header: "Powód",
           cell: ({ row }: { row: { original: Entry } }) => row.original.reason ?? "",
         },
-      ] as unknown as ColumnDef<Entry, unknown>[],
+      ] as unknown as AdmColumnDef<Entry>[],
     [],
   );
 

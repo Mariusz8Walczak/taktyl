@@ -12,7 +12,6 @@ import {
 } from "@taktyl/contracts";
 import { parseZlotyInput, stockLevel } from "@taktyl/domain";
 import { Alert, Badge, Button, Dialog, Field } from "@taktyl/ui";
-import type { ColumnDef } from "@tanstack/react-table";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
@@ -32,7 +31,7 @@ import {
   VARIANT_COUNT,
 } from "../../lib/format";
 import { keys } from "../../lib/queries";
-import { DataTable } from "../ui/data-table";
+import { DataTable, type AdmColumnDef } from "../ui/data-table";
 import { DisabledReason } from "../ui/disabled-reason";
 import { VariantForm } from "./variant-form";
 
@@ -56,7 +55,7 @@ export function VariantsTab({ product }: { product: Product }) {
   const addRef = useRef<HTMLButtonElement>(null);
   const qc = useQueryClient();
 
-  const columns = useMemo<ColumnDef<Variant, unknown>[]>(
+  const columns = useMemo<AdmColumnDef<Variant>[]>(
     () =>
       [
         {
@@ -121,7 +120,7 @@ export function VariantsTab({ product }: { product: Product }) {
             </Button>
           ),
         },
-      ] as unknown as ColumnDef<Variant, unknown>[],
+      ] as unknown as AdmColumnDef<Variant>[],
     [product.category, write.allowed],
   );
 

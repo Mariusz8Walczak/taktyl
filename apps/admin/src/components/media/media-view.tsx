@@ -8,7 +8,6 @@
 import type { MediaEntry, MediaUploadResponse } from "@taktyl/contracts";
 import { Alert, Button, Dialog, Field, FilterChip } from "@taktyl/ui";
 import { useQueryClient } from "@tanstack/react-query";
-import type { ColumnDef } from "@tanstack/react-table";
 import { useMemo, useRef, useState } from "react";
 import { ApiError } from "../../lib/api/client";
 import { mediaApi } from "../../lib/api/endpoints";
@@ -25,7 +24,7 @@ import {
 } from "../../lib/media-labels";
 import { useMedia, useProducts, type MediaListParams } from "../../lib/queries";
 import { useUrlState } from "../../lib/use-url-state";
-import { DataTable } from "../ui/data-table";
+import { DataTable, type AdmColumnDef } from "../ui/data-table";
 import { DisabledReason } from "../ui/disabled-reason";
 import { PageHeader } from "../ui/page-header";
 import { Pagination } from "../ui/pagination";
@@ -278,7 +277,7 @@ export function MediaView() {
   const triggers = useRef(new Map<string, HTMLButtonElement>());
   const focusOf = (e: MediaEntry | null) => (e ? (triggers.current.get(e.key) ?? null) : null);
 
-  const columns = useMemo<ColumnDef<MediaEntry, unknown>[]>(
+  const columns = useMemo<AdmColumnDef<MediaEntry>[]>(
     () =>
       [
         {
@@ -368,7 +367,7 @@ export function MediaView() {
             );
           },
         },
-      ] as unknown as ColumnDef<MediaEntry, unknown>[],
+      ] as unknown as AdmColumnDef<MediaEntry>[],
     [canUpload, canRemove],
   );
 

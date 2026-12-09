@@ -7,7 +7,6 @@ import {
   type adminOrderRowSchema,
 } from "@taktyl/contracts";
 import { Alert, Button, Field, FilterChip } from "@taktyl/ui";
-import type { ColumnDef } from "@tanstack/react-table";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import type { z } from "zod";
@@ -23,7 +22,7 @@ import {
 } from "../../lib/format";
 import { useOrders, type OrderListParams } from "../../lib/queries";
 import { useUrlState } from "../../lib/use-url-state";
-import { DataTable } from "../ui/data-table";
+import { DataTable, type AdmColumnDef } from "../ui/data-table";
 import { PageHeader } from "../ui/page-header";
 import { Pagination } from "../ui/pagination";
 import { QueryBoundary } from "../ui/query-state";
@@ -57,7 +56,7 @@ export function OrdersList() {
   };
   const query = useOrders(params);
 
-  const columns = useMemo<ColumnDef<Row, unknown>[]>(
+  const columns = useMemo<AdmColumnDef<Row>[]>(
     () =>
       [
         {
@@ -113,7 +112,7 @@ export function OrdersList() {
           cell: ({ row }: { row: { original: Row } }) =>
             row.original.contact_email || "Dane usunięte",
         },
-      ] as unknown as ColumnDef<Row, unknown>[],
+      ] as unknown as AdmColumnDef<Row>[],
     [],
   );
 

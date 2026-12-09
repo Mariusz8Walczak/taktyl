@@ -3,7 +3,6 @@
 // kolumny z cena od i stanem laczym, plakietki, status tekstem, archiwizacja z "Cofnij". Skrot "/" ustawia fokus w polu szukaj.
 import { categoryIdSchema, type adminProductRowSchema } from "@taktyl/contracts";
 import { Alert, Badge, Button, Field, FilterChip, useToast } from "@taktyl/ui";
-import type { ColumnDef } from "@tanstack/react-table";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
@@ -15,7 +14,7 @@ import { useCan } from "../../lib/can";
 import { CATEGORY_LABEL, formatCount, formatPLN, PRODUCT_COUNT } from "../../lib/format";
 import { keys, useProducts, type ProductListParams } from "../../lib/queries";
 import { useUrlState } from "../../lib/use-url-state";
-import { DataTable } from "../ui/data-table";
+import { DataTable, type AdmColumnDef } from "../ui/data-table";
 import { PageHeader } from "../ui/page-header";
 import { Pagination } from "../ui/pagination";
 import { QueryBoundary } from "../ui/query-state";
@@ -89,7 +88,7 @@ export function ProductsList() {
     onError: (e) => toast.toast({ message: describeError(e, "ten produkt").text }),
   });
 
-  const columns = useMemo<ColumnDef<Row, unknown>[]>(
+  const columns = useMemo<AdmColumnDef<Row>[]>(
     () =>
       [
         {
@@ -172,7 +171,7 @@ export function ProductsList() {
             );
           },
         },
-      ] as unknown as ColumnDef<Row, unknown>[],
+      ] as unknown as AdmColumnDef<Row>[],
     [allowed, archive],
   );
 
