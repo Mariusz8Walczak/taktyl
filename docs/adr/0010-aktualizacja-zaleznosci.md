@@ -90,6 +90,7 @@ Audyt po fazach 2a i 2b (`pnpm audit`, po rebase na `main` z Next 16):
 - **Prisma 7.10 CLI** (devDependency) nadal deklaruje `deepmerge-ts` 7.x i `mysql2` <3.22 (high); załatane przez `overrides` w `pnpm-workspace.yaml` (`deepmerge-ts` >=8.0.2, `mysql2` >=3.22.0), `prisma generate` i `migrate deploy` sprawdzone. Usunąć `overrides`, gdy Prisma podniesie te zależności.
 - **low:** `esbuild` 0.27 w `tsup`.
 - **CI:** `audit-deps` blokuje teraz high i critical (wszystkie zależności i `--prod`), bez `continue-on-error`.
+- **2026-12-09 (I-008, PR #47):** nowe advisories high/critical w zależnościach przechodnich: `effect` 3.20.0 (ReDoS), `cross-spawn` 7.0.6 i `body-parser` 2.3.0 (z `@modelcontextprotocol/sdk`), `undici` 7.30.0 (z `jsdom`, tylko testy). Załatane `overrides` w obrębie tego samego majora (`effect` ^3.22.6, `cross-spawn` ^7.1.2, `body-parser` ^2.4.0, `undici` ^7.30.5); `next` 16.4.6, `zod` 4.6.7 i Nest 12.6 z grupy dependabota usuwają resztę. Po zmianie `pnpm audit --audit-level=high`: 0 (całość i `--prod`). Usunąć te `overrides`, gdy zależności nadrzędne podniosą wersje.
 
 ## Skutki
 
