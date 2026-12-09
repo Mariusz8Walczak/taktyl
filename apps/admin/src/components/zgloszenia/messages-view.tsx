@@ -6,7 +6,6 @@
 import type { AdminMessage } from "@taktyl/contracts";
 import { Alert, Button, Dialog, FilterChip } from "@taktyl/ui";
 import { useQueryClient } from "@tanstack/react-query";
-import type { ColumnDef } from "@tanstack/react-table";
 import { useMemo, useRef, useState } from "react";
 import { messagesApi } from "../../lib/api/endpoints";
 import { describeError } from "../../lib/api/messages";
@@ -16,7 +15,7 @@ import { MESSAGE_COUNT } from "../../lib/content-labels";
 import { formatCount, formatDateTime } from "../../lib/format";
 import { useMessages, type MessageListParams } from "../../lib/queries";
 import { useUrlState } from "../../lib/use-url-state";
-import { DataTable } from "../ui/data-table";
+import { DataTable, type AdmColumnDef } from "../ui/data-table";
 import { PageHeader } from "../ui/page-header";
 import { Pagination } from "../ui/pagination";
 import { QueryBoundary } from "../ui/query-state";
@@ -85,7 +84,7 @@ export function MessagesView() {
     }
   };
 
-  const columns = useMemo<ColumnDef<AdminMessage, unknown>[]>(
+  const columns = useMemo<AdmColumnDef<AdminMessage>[]>(
     () =>
       [
         {
@@ -155,7 +154,7 @@ export function MessagesView() {
             );
           },
         },
-      ] as unknown as ColumnDef<AdminMessage, unknown>[],
+      ] as unknown as AdmColumnDef<AdminMessage>[],
     [canHandle, canDelete, busy, role],
   );
 

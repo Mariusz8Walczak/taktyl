@@ -7,7 +7,6 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { reviewsPutSchema, type AdminProductReviews } from "@taktyl/contracts";
 import { Alert, Button, Field, useToast } from "@taktyl/ui";
 import { useQueryClient } from "@tanstack/react-query";
-import type { ColumnDef } from "@tanstack/react-table";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useFieldArray, useForm, type FieldPath } from "react-hook-form";
@@ -28,7 +27,7 @@ import {
 } from "../../lib/format";
 import { keys, useProduct, useReviews } from "../../lib/queries";
 import { issuesOf } from "../../lib/server-issues";
-import { DataTable } from "../ui/data-table";
+import { DataTable, type AdmColumnDef } from "../ui/data-table";
 import { DisabledReason } from "../ui/disabled-reason";
 import { IssueList, type Issue } from "../ui/issue-list";
 import { PageHeader } from "../ui/page-header";
@@ -53,7 +52,7 @@ type Group = AdminProductReviews;
 
 export function ReviewsList() {
   const query = useReviews();
-  const columns = useMemo<ColumnDef<Group, unknown>[]>(
+  const columns = useMemo<AdmColumnDef<Group>[]>(
     () =>
       [
         {
@@ -72,7 +71,7 @@ export function ReviewsList() {
           cell: ({ row }: { row: { original: Group } }) =>
             reviewSummary(row.original.avg, row.original.count),
         },
-      ] as unknown as ColumnDef<Group, unknown>[],
+      ] as unknown as AdmColumnDef<Group>[],
     [],
   );
   return (

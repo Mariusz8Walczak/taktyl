@@ -1,20 +1,19 @@
 "use client";
 // B-304, B-305 (docs/15 par. 9.1): lista stron informacyjnych/prawnych albo artykulow poradnika - tytul, status, data zmiany.
 import type { AdminContent } from "@taktyl/contracts";
-import type { ColumnDef } from "@tanstack/react-table";
 import Link from "next/link";
 import { useMemo } from "react";
 import { CONTENT_STATUS_LABEL, GUIDE_COUNT, PAGE_COUNT } from "../../lib/content-labels";
 import { formatCount, formatDateTime } from "../../lib/format";
 import { useContent } from "../../lib/queries";
-import { DataTable } from "../ui/data-table";
+import { DataTable, type AdmColumnDef } from "../ui/data-table";
 import { PageHeader } from "../ui/page-header";
 import { QueryBoundary } from "../ui/query-state";
 
 export function ContentList({ type }: { type: "page" | "guide" }) {
   const query = useContent(type);
   const base = type === "page" ? "/tresci/strony" : "/tresci/poradnik";
-  const columns = useMemo<ColumnDef<AdminContent, unknown>[]>(
+  const columns = useMemo<AdmColumnDef<AdminContent>[]>(
     () =>
       [
         {
@@ -44,7 +43,7 @@ export function ContentList({ type }: { type: "page" | "guide" }) {
           cell: ({ row }: { row: { original: AdminContent } }) =>
             formatDateTime(row.original.updated_at),
         },
-      ] as unknown as ColumnDef<AdminContent, unknown>[],
+      ] as unknown as AdmColumnDef<AdminContent>[],
     [base],
   );
   const title = type === "page" ? "Strony informacyjne i prawne" : "Poradniki";
