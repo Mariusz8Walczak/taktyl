@@ -63,7 +63,9 @@ describe("ProductCard", () => {
   it("probki kolorow z nazwa (kolor nie jest jedynym nosnikiem)", () => {
     renderCard("bazalt-75");
     const list = screen.getByRole("list", { name: "Dostępne kolory" });
-    expect(within(list).getByText("Grafit")).toBeInTheDocument();
+    // F-040 (D-2026-11-25): probka to przycisk z nazwa koloru, pierwsza wcisnieta
+    const first = within(list).getByRole("button", { name: "Kolor: Grafit" });
+    expect(first).toHaveAttribute("aria-pressed", "true");
     expect(within(list).getAllByRole("listitem").length).toBeGreaterThanOrEqual(2);
   });
 

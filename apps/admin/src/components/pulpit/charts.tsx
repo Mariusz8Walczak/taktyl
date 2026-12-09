@@ -36,7 +36,13 @@ export function Sparkline({
   return (
     <div className="adm-sparkline" aria-hidden="true">
       <ResponsiveContainer width="100%" height="100%">
-        <AreaChart data={data} margin={{ top: 2, right: 0, bottom: 0, left: 0 }}>
+        {/* B-610 (WCAG 4.1.2, axe aria-hidden-focus): wykres jest w kontenerze aria-hidden, wiec bez warstwy
+            dostepnosci Recharts (tabindex na svg); tresc niesie tekst i tabela obok. */}
+        <AreaChart
+          data={data}
+          margin={{ top: 2, right: 0, bottom: 0, left: 0 }}
+          accessibilityLayer={false}
+        >
           <Area
             type="monotone"
             dataKey="v"
@@ -112,7 +118,11 @@ export function DailyChart({
   return (
     <div className="adm-wykres" aria-hidden="true">
       <ResponsiveContainer width="100%" height="100%">
-        <ComposedChart data={days} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
+        <ComposedChart
+          data={days}
+          margin={{ top: 8, right: 8, bottom: 0, left: 0 }}
+          accessibilityLayer={false}
+        >
           <CartesianGrid stroke="var(--adm-siatka)" vertical={false} />
           <XAxis
             dataKey="date"

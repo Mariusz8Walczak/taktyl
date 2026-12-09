@@ -5,6 +5,7 @@
 // wiec zostaje jako Q-09 w docs/decyzje.md. Reszta dyrektyw (object-src, base-uri, frame-ancestors, form-action) domyka
 // wstrzykiwanie znacznikow, ramek i przechwytywanie formularzy.
 // GTM (docs/10) jest dopuszczony tylko wtedy, gdy PUBLIC_GTM_ID jest ustawione przy budowie.
+/* global URL */
 
 /**
  * ADR-0012: `apiUrl` (PUBLIC_API_URL) dopuszcza w connect-src wysylke zdarzen pomiaru do kolektora API (po zgodzie).

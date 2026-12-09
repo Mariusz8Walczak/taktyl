@@ -82,10 +82,11 @@ test("S27: editor ustawia stan Jerzyka Mgla na 0; karta w <= 5 s pokazuje Brak, 
     expect(order.body.code).toBe("out_of_stock");
     expect(JSON.stringify(order.body.errors)).toContain("items[0].sku");
 
-    // pulpit: wariant na liscie niskich stanow (B-S3)
+    // pulpit: wariant na liscie niskich stanow (B-S3; od B-610 karta "Niski stan i prognoza", h3)
     await page.goto(`${ADMIN_URL}/`);
-    await expect(page.getByRole("heading", { name: "Niski stan", level: 2 })).toBeVisible();
-    await expect(page.getByRole("main")).toContainText(SKU);
+    const lowStock = page.getByRole("region", { name: "Niski stan i prognoza" });
+    await expect(lowStock.getByRole("heading", { level: 3 })).toBeVisible();
+    await expect(lowStock).toContainText(SKU);
   } finally {
     await setStock(owner, SKU, 2, "S27 e2e: przywrocenie stanu");
     await owner.dispose();
