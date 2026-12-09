@@ -63,7 +63,9 @@ describe("ProductCard", () => {
   it("probki kolorow z nazwa (kolor nie jest jedynym nosnikiem)", () => {
     renderCard("bazalt-75");
     const list = screen.getByRole("list", { name: "Dostępne kolory" });
-    expect(within(list).getByText("Grafit")).toBeInTheDocument();
+    // F-040 (D-2026-11-25): probka to przycisk z nazwa koloru, pierwsza wcisnieta
+    const first = within(list).getByRole("button", { name: "Kolor: Grafit" });
+    expect(first).toHaveAttribute("aria-pressed", "true");
     expect(within(list).getAllByRole("listitem").length).toBeGreaterThanOrEqual(2);
   });
 
@@ -89,7 +91,8 @@ describe("ProductCard", () => {
 
   it("zdjecie gotowe: img z width, height i srcset; drugie ujecie tylko gdy gotowe (A-09)", () => {
     const { container } = renderCard("bazalt-75", null, "gotowe");
-    const imgs = container.querySelectorAll("img");
+    // ujecia kolorow (.karta__kolory, audyt UX) sa osobna warstwa: tu tylko zdjecie glowne i drugie ujecie
+    const imgs = container.querySelectorAll(".karta__zdjecie > .karta__obraz img, .karta__zdjecie > img.karta__obraz");
     expect(imgs.length).toBe(2);
     for (const img of imgs) {
       expect(img.getAttribute("width")).toBeTruthy();
