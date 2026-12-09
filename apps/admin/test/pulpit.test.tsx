@@ -279,7 +279,7 @@ describe("B-610..B-619 pulpit", () => {
     expect(screen.getByText(/zmienił cenę M-WRB-GRF/)).toBeInTheDocument();
     expect(screen.getByText(/generatora danych demonstracyjnych/)).toBeInTheDocument();
     expect(await axe(container)).toHaveNoViolations();
-  });
+  }, 20_000); // B-610: pelny pulpit + axe trwa ~5 s na runnerze CI (domyslny limit 5 s)
 
   it("blad bloku sprzedazy: komunikat i ponowienie, operacje dzialaja dalej", async () => {
     nav({ pathname: "/", search: "" });
