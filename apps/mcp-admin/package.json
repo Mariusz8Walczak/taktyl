@@ -14,13 +14,13 @@
     "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@modelcontextprotocol/sdk": "^1.32.3",
     "@taktyl/contracts": "workspace:*",
     "@taktyl/mcp-core": "workspace:*",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "tsup": "^8.5.1",
-    "tsx": "^4.23.15"
+    "tsx": "^4.23.16"
   }
 }
